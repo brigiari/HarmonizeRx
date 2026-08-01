@@ -363,19 +363,29 @@ in for the terminology services a production deployment would call. See the road
 
 ## Testing and quality
 
-252 tests across parsing, profiling, unit conversion, date handling, category alignment,
+262 tests across parsing, profiling, unit conversion, date handling, category alignment,
 matching, conflict detection, transformation building and execution, schema and report
-generation, exports, and end-to-end behaviour on the demo datasets.
+generation, exports, the review interface, and end-to-end behaviour on the demo datasets.
 
 ```bash
 npm run check     # typecheck + lint + test
 ```
 
-The integration suite is the interesting one: it asserts that the two demo cohorts pair up
-correctly, that every planted conflict is found, and that applying the generated
-transformations to sample values produces the right numbers. Because both demo datasets derive
-from the same synthetic participants, a converted source value must equal the target's own
-recorded value — a real correctness check rather than a snapshot.
+Two suites carry most of the weight:
+
+- **`src/services/ai/suggestionService.test.ts`** asserts that the two demo cohorts pair up
+  correctly, that every planted conflict is found, and that applying the generated
+  transformations produces the right numbers. Because both demo datasets derive from the same
+  synthetic participants, a converted source value must equal the target's own recorded value —
+  a real correctness check rather than a snapshot.
+- **`src/components/project/MappingWorkspace.test.tsx`** covers the guarantees the product
+  makes to a reviewer: suggestions arrive undecided, a critical conflict cannot be approved
+  without a written rationale, rejecting never needs one, and every decision lands in the
+  provenance log with a before and after.
+
+CI runs typecheck, lint, tests and a production build on every push, and additionally
+regenerates the demo datasets to confirm the fixed-seed generator is still byte-for-byte
+deterministic.
 
 Strict TypeScript throughout, including `noUncheckedIndexedAccess`.
 
