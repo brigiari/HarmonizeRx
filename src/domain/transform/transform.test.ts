@@ -60,6 +60,47 @@ describe("buildTransformation", () => {
     expect(plan.unifiedUnit).toBe("kg");
   });
 
+  it("rounds a converted value back to the precision it was recorded at", () => {
+    const plan = buildTransformation({
+      source: column("weight_lb", { unit: lb, sampleValues: ["189.8", "163.4"] }),
+      target: column("weight_kg", { unit: kg, sampleValues: ["86.1", "74.1"] }),
+      unifiedName: "weight",
+      preferredUnit: "kg",
+    });
+
+    const round = plan.steps.find((step) => step.kind === "round");
+    expect(round?.params.digits).toBe(1);
+    // Without the rounding step this would be 86.091832 — six decimals of
+    // precision the scale never measured.
+    expect(applyTransformation("189.8", plan.steps, "source").value).toBe(86.1);
+  });
+
+  it("keeps whole numbers whole when neither side records decimals", () => {
+    const plan = buildTransformation({
+      source: column("height_in", {
+        unit: { symbol: "in", quantity: "length", source: "column-name", confidence: 1 },
+        sampleValues: ["70", "66"],
+      }),
+      target: column("height_cm", {
+        unit: { symbol: "cm", quantity: "length", source: "column-name", confidence: 1 },
+        sampleValues: ["178", "168"],
+      }),
+      unifiedName: "height",
+      preferredUnit: "cm",
+    });
+    expect(plan.steps.find((step) => step.kind === "round")?.params.digits).toBe(0);
+    expect(applyTransformation("70", plan.steps, "source").value).toBe(178);
+  });
+
+  it("emits no rounding step when no conversion was needed", () => {
+    const plan = buildTransformation({
+      source: column("weight_a", { unit: kg, sampleValues: ["86.1"] }),
+      target: column("weight_b", { unit: kg, sampleValues: ["74.1"] }),
+      unifiedName: "weight",
+    });
+    expect(plan.steps.some((step) => step.kind === "round")).toBe(false);
+  });
+
   it("emits no conversion when both sides already share a unit", () => {
     const plan = buildTransformation({
       source: column("weight_a", { unit: kg }),

@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/**
+ * HarmonizeRx design tokens.
+ *
+ * A restrained scientific palette: off-white paper, navy ink, one teal accent.
+ * The interface commits to a single light theme rather than shipping a
+ * half-considered dark mode — the colour choices below (including the chart
+ * palettes) were validated against the off-white surface specifically.
+ *
+ * Chart colours were checked for colour-vision separation. Approved (green) and
+ * rejected (red) sit in the deuteranopia warning band, so every status is
+ * *always* rendered with a glyph and a text label as well as a colour; colour
+ * never carries meaning on its own.
+ */
+@theme {
+  --color-paper: #f6f6f2;
+  --color-card: #fdfdfb;
+  --color-card-sunken: #f1f1ec;
+
+  --color-ink: #12233f;
+  --color-ink-2: #44546f;
+  --color-ink-3: #5c6b82;
+
+  --color-line: #e3e3da;
+  --color-line-strong: #cfcfc3;
+
+  --color-accent: #0f766e;
+  --color-accent-strong: #0b5d57;
+  --color-accent-soft: #e7f1ef;
+
+  --color-status-approved: #12876a;
+  --color-status-modified: #6247c9;
+  --color-status-rejected: #b23a3a;
+  --color-status-pending: #5c6b82;
+
+  --color-severity-critical: #b23a3a;
+  --color-severity-warning: #c07a17;
+  --color-severity-warning-ink: #8a5710;
+  --color-severity-info: #5c6b82;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A single, consistent focus treatment across every interactive element. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Skip link: visible only when focused. */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 50;
+  background: var(--color-card);
+  color: var(--color-ink);
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 6px;
+  transition: top 120ms ease-out;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Tabular figures wherever numbers have to line up in a column. */
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

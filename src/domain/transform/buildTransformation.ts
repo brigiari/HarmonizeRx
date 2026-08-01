@@ -173,9 +173,33 @@ function unitSteps(source: ColumnProfile, target: ColumnProfile, preferredUnit?:
         expression: formula.expression,
       },
     });
+
+    // A conversion multiplies away the recorded precision — 189.8 lb becomes
+    // 86.091832... kg — implying an accuracy the measurement never had. The
+    // rounding is an explicit, reviewable step rather than a hidden default.
+    const digits = Math.max(decimalPlaces(source), decimalPlaces(target));
+    steps.push({
+      kind: "round",
+      appliesTo: side,
+      description: `Round the converted "${column.name}" to ${digits} decimal place${digits === 1 ? "" : "s"}, matching the precision the values were recorded at.`,
+      params: { digits },
+    });
   }
 
   return { steps, unifiedUnit, unresolved };
+}
+
+/**
+ * Largest number of decimal places observed in a column's sample values, capped
+ * so an unusual value cannot inflate the precision of the whole field.
+ */
+function decimalPlaces(column: ColumnProfile): number {
+  let most = 0;
+  for (const value of column.sampleValues) {
+    const match = value.trim().match(/^[+-]?\d*\.(\d+)$/);
+    if (match?.[1]) most = Math.max(most, match[1].length);
+  }
+  return Math.min(most, 4);
 }
 
 function dateSteps(source: ColumnProfile, target: ColumnProfile): TransformationStep[] {

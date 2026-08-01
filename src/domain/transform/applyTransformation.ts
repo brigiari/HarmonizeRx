@@ -90,8 +90,10 @@ export function applyTransformation(
 
       case "recode-categories": {
         const map = asStringRecord(step.params.map);
-        const key = String(value ?? "").trim();
-        const mapped = map[key] ?? map[key.toLowerCase()];
+        // Annotated explicitly: `value` is reassigned from `mapped` below, and
+        // without an annotation the inference becomes circular.
+        const key: string = String(value ?? "").trim();
+        const mapped: string | undefined = map[key] ?? map[key.toLowerCase()];
         if (mapped === undefined) {
           issues.push({ kind: "recode-categories", reason: `No recode rule for "${key}".` });
           break;

@@ -39,8 +39,6 @@ function mulberry32(seed) {
 
 const rand = mulberry32(20260401);
 
-const uniform = (min, max) => min + rand() * (max - min);
-const int = (min, max) => Math.floor(uniform(min, max + 1));
 const pick = (items) => items[Math.floor(rand() * items.length)];
 const chance = (p) => rand() < p;
 
