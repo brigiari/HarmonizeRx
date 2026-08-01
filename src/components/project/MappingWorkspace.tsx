@@ -44,8 +44,10 @@ export function MappingWorkspace({ project }: { project: Project }) {
   const selected = project.mappings.find((record) => record.suggestion.id === selectedId);
 
   return (
+    // `min-w-0` on both columns: grid items default to min-width:auto, which
+    // lets long monospaced column names push the whole page wider.
     <div className="grid gap-6 xl:grid-cols-[22rem_minmax(0,1fr)]">
-      <div className="xl:sticky xl:top-20 xl:self-start">
+      <div className="min-w-0 xl:sticky xl:top-20 xl:self-start">
         <Card>
           <CardHeader
             title="Proposed mappings"
@@ -220,7 +222,7 @@ function MappingDetail({ project, record }: { project: Project; record: MappingR
   const blockedFromApproving = hasCritical && !planChanged && note.trim() === "";
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       <Card as="section">
         <CardHeader
           title={

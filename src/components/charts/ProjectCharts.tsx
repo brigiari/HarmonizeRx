@@ -160,7 +160,10 @@ export function ConflictChart({ report }: { report: HarmonizationReport }) {
       <ul className="space-y-2">
         {codes.map((entry) => (
           <li key={entry.code} className="flex items-center gap-3">
-            <span className="w-44 shrink-0 truncate text-[11px] text-ink-2" title={conflictLabel(entry.code)}>
+            <span
+              className="w-28 max-w-[42%] shrink-0 truncate text-[11px] text-ink-2 sm:w-44"
+              title={conflictLabel(entry.code)}
+            >
               {conflictLabel(entry.code)}
             </span>
             <span
@@ -188,7 +191,7 @@ export function ConflictChart({ report }: { report: HarmonizationReport }) {
                 ) : null}
               </span>
             </span>
-            <span className="numeric w-20 shrink-0 text-right text-xs text-ink-2">
+            <span className="numeric w-14 shrink-0 text-right text-xs text-ink-2 sm:w-20">
               {entry.unresolved} / {entry.count}
             </span>
           </li>

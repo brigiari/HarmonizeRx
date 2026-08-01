@@ -36,8 +36,10 @@ export function BarRows({ rows, max, formatValue, labelWidth = "11rem", classNam
         const share = Math.min(1, Math.max(0, row.value / upper));
         return (
           <li key={row.label} className="group flex items-center gap-3">
+            {/* Capped as a share of the row so the fixed columns cannot add up
+                to more than a narrow viewport. */}
             <span
-              className="shrink-0 truncate font-mono text-[11px] text-ink-2"
+              className="max-w-[42%] shrink-0 truncate font-mono text-[11px] text-ink-2"
               style={{ width: labelWidth }}
               title={row.label}
             >
@@ -56,8 +58,14 @@ export function BarRows({ rows, max, formatValue, labelWidth = "11rem", classNam
                 }}
               />
             </span>
-            <span className="numeric w-14 shrink-0 text-right text-xs text-ink-2">{formatValue(row.value)}</span>
-            {row.meta ? <span className="w-24 shrink-0 truncate text-right text-[11px] text-ink-3">{row.meta}</span> : null}
+            <span className="numeric w-12 shrink-0 text-right text-xs text-ink-2 sm:w-14">
+              {formatValue(row.value)}
+            </span>
+            {row.meta ? (
+              <span className="hidden w-24 shrink-0 truncate text-right text-[11px] text-ink-3 sm:block">
+                {row.meta}
+              </span>
+            ) : null}
           </li>
         );
       })}

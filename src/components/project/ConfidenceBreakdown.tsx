@@ -55,7 +55,7 @@ export function ConfidenceBreakdown({
           return (
             <li key={item.factor}>
               <div className="flex items-center gap-3">
-                <span className="w-36 shrink-0 text-xs font-medium text-ink-2">
+                <span className="w-24 max-w-[40%] shrink-0 truncate text-xs font-medium text-ink-2 sm:w-36">
                   {FACTOR_LABELS[item.factor]}
                 </span>
                 <span
@@ -79,11 +79,11 @@ export function ConfidenceBreakdown({
                 <span className="numeric w-10 shrink-0 text-right text-xs text-ink-2">
                   {formatPercent(item.score)}
                 </span>
-                <span className="numeric w-12 shrink-0 text-right text-[11px] text-ink-3">
+                <span className="numeric hidden w-12 shrink-0 text-right text-[11px] text-ink-3 sm:block">
                   ×{share.toFixed(2)}
                 </span>
               </div>
-              <p className="mt-1 ml-[9.75rem] text-xs leading-relaxed text-ink-3">{item.explanation}</p>
+              <p className="mt-1 text-xs leading-relaxed text-ink-3 sm:ml-[9.75rem]">{item.explanation}</p>
             </li>
           );
         })}

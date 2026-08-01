@@ -34,8 +34,8 @@ export function ColumnFacts({
   }
 
   return (
-    <div className="rounded-md border border-line bg-card p-4">
-      <div className="flex items-start justify-between gap-3">
+    <div className="min-w-0 rounded-md border border-line bg-card p-4">
+      <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold tracking-wide text-ink-3 uppercase">{datasetName}</p>
           <p className="mt-1 truncate font-mono text-sm font-medium text-ink" title={column.name}>
@@ -132,9 +132,9 @@ export function ColumnFacts({
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-3">
+    <div className="flex flex-wrap items-baseline justify-between gap-x-3">
       <dt className="shrink-0 text-ink-3">{label}</dt>
-      <dd className="min-w-0 text-right text-ink-2">{children}</dd>
+      <dd className="min-w-0 text-right break-words text-ink-2">{children}</dd>
     </div>
   );
 }
